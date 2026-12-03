@@ -1,79 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Subscription Plans | Hexaview</title>
-  <link rel="stylesheet" href="/css/pages/suscriptionpage.css"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="manifest" href="/site.webmanifest">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plans | Hexaview</title>
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <script src="../js/plans.js" defer></script>
 </head>
+
 <body>
-  <div class="pricing-container">
-    <div class="flex">
-      <h1>We've got a plan <br> that's <span class="highlight">perfect</span> for you</h1>
-      <p>Get 10% off when you subscribe from <br> India & the U.S</p>
-    </div>
-    <div class="billing-toggle">
-      <button class="active">Monthly Billing</button>
-      <button>Annual Billing</button>
-    </div>
+    <div class="page-plain">
+        <header class="plain-head">
+            <a class="brand" href="./home.html">
+                <svg viewBox="0 0 24 28" aria-hidden="true"><polygon points="12,1 23,7.5 23,20.5 12,27 1,20.5 1,7.5"/><polygon class="brand-play" points="9.5,9 17,14 9.5,19"/></svg>
+                Hexaview
+            </a>
+            <a class="btn btn-quiet" href="./home.html">Not now</a>
+        </header>
 
-    <div class="plans">
-      <!-- Basic Plan -->
-      <div class="plan basic-plan">
-        <h2>Basic Plan</h2>
-        <p class="price">$10 <span>per user<br>per month</span></p>
-        <p>Basic Features for up to 2 Users</p>
-        <a href="./payment.html"><button class="get-started">Get Started</button></a>
-        <button class="more-info">Chat for More Info</button>
-        <hr>
-        <ul class="features">
-          <p>Features</p>
-          <li>Access to watch on your mobile screen</li>
-          <li>Not more than 2 Users at a time</li>
-          <li>HD Movies with low data consumption</li>
-          <li>Progress Saved Service</li>
-        </ul>
-      </div>
+        <main>
+            <div class="plans-intro">
+                <div>
+                    <h1>Pick the plan that fits your home.</h1>
+                    <p>Every plan starts with 7 days free. Get 10% off when you subscribe from India or the U.S.</p>
+                </div>
+                <div class="segmented" role="group" aria-label="Billing period">
+                    <button type="button" data-period="month" aria-pressed="true">Monthly</button>
+                    <button type="button" data-period="year" aria-pressed="false">Yearly</button>
+                </div>
+            </div>
 
-      <!-- Standard Plan -->
-      <div class="plan standard-plan">
-        <h2>Standard Plan</h2>
-        <p class="price">$14 <span>per user<br>per month</span></p>
-        <p>Standard Features for up to 3 Users</p>
-        <a href="./payment.html"><button class="get-started">Get Started</button></a>
-        <button class="more-info">Chat for More Info</button>
-        <hr>
-        <ul class="features">
-          <p>Features</p>
-          <p class="special">Everything in our HX-Basic Plan</p>
-          <li>Access to watch on mobile screen & PC</li>
-          <li>Not more than 3 Users at a time</li>
-          <li>Full HD Movies with low data consumption</li>
-          <li>Progress Saved Service</li>
-        </ul>
-      </div>
+            <div class="plans">
+                <section class="plan" aria-labelledby="basic-title">
+                    <div>
+                        <h2 id="basic-title">Basic</h2>
+                        <p class="for">For up to 2 people</p>
+                    </div>
+                    <p class="price"><strong data-monthly="10">$10</strong><span data-unit>per person / month</span></p>
+                    <div class="actions">
+                        <a class="btn btn-gold" href="./payment.html?plan=basic">Choose Basic</a>
+                        <a class="btn btn-quiet" href="mailto:info@heaxavieww.com?subject=Basic%20plan">Ask a question</a>
+                    </div>
+                    <ul>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Watch on your phone</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>2 people watching at once</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>HD films with low data use</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Pick up where you left off</li>
+                    </ul>
+                </section>
 
-      <!-- Premium Plan -->
-      <div class="plan premium-plan">
-        <h2>Premium Plan</h2>
-        <p class="price">$17 <span>per user<br>per month</span></p>
-        <p>Premium Features for 4 users</p>
-        <a href="./payment.html"><button class="get-started">Get Started</button></a>
-        <button class="more-info">Chat for More Info</button>
-        <hr>
-        <ul class="features">
-          <p>Features</p>
-          <p class="special">Everything in our HX-Standard Plan</p>
-          <li>Access to watch on your mobile screen, PCs & TV Screens</li>
-          <li>Not more than 4 Users at a time</li>
-          <li>Ultra Movies with low data consumption</li>
-          <li>Progress Saved Service</li>
-        </ul>
-      </div>
+                <section class="plan plan-standard" aria-labelledby="standard-title">
+                    <div>
+                        <h2 id="standard-title">Standard</h2>
+                        <p class="for">For up to 3 people</p>
+                    </div>
+                    <p class="price"><strong data-monthly="14">$14</strong><span data-unit>per person / month</span></p>
+                    <div class="actions">
+                        <a class="btn btn-gold" href="./payment.html?plan=standard">Choose Standard</a>
+                        <a class="btn btn-quiet" href="mailto:info@heaxavieww.com?subject=Standard%20plan">Ask a question</a>
+                    </div>
+                    <ul>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Everything in Basic</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Watch on your phone and computer</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>3 people watching at once</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Full HD films with low data use</li>
+                    </ul>
+                </section>
+
+                <section class="plan" aria-labelledby="premium-title">
+                    <div>
+                        <h2 id="premium-title">Premium</h2>
+                        <p class="for">For up to 4 people</p>
+                    </div>
+                    <p class="price"><strong data-monthly="17">$17</strong><span data-unit>per person / month</span></p>
+                    <div class="actions">
+                        <a class="btn btn-gold" href="./payment.html?plan=premium">Choose Premium</a>
+                        <a class="btn btn-quiet" href="mailto:info@heaxavieww.com?subject=Premium%20plan">Ask a question</a>
+                    </div>
+                    <ul>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Everything in Standard</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Watch on phones, computers and TVs</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>4 people watching at once</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Ultra HD films with low data use</li>
+                    </ul>
+                </section>
+            </div>
+            <p class="plans-note">Prices in US dollars. Cancel anytime from Settings.</p>
+        </main>
     </div>
-  </div>
 </body>
+
 </html>

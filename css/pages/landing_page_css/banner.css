@@ -2,7 +2,7 @@
     display: grid;
     width: 100%;
     /* height: fit-content; */
-    background: rgba(0, 0, 0, 0.4) url(/assets/images/landing_page_img/hero_backround_img.png) no-repeat center;
+    background: rgba(0, 0, 0, 0.4) url(../../../assets/images/landing_page_img/hero_backround_img.png) no-repeat center;
     /* background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)) url(../../assets/img/landing_page_img/hero_backround_img.png ); */
     background-size: cover;
     /* filter: brightness(0.2); */

@@ -16,7 +16,7 @@ main {
     display: grid;
     width: 50%;
     height: 100vh;
-    background-image: url('/assets/images/sign_up/sign_up.png');
+    background-image: url('../../assets/images/sign_up/sign_up.png');
     background-size: cover;
     background-position-x: center;
     height: initial;

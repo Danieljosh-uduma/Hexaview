@@ -1,7 +1,9 @@
+// Shared helpers. Loaded as a plain script before the page scripts,
+// so everything declared here is available to them.
 // Registion functionality - code refactoring
 // import { activeUser } from "./profile.js";
 
-export class User {
+class User {
     constructor (userName, email, password, phoneNumber) {
         this.userName = userName;
         this.email = email;
@@ -19,28 +21,28 @@ export class User {
     logIn(login, ) {
         if (username == this.userName && password == this.password) {
             this.login = true;
-            location.href = '/home.html';
+            location.href = './home.html';
         }
         else {
             return this.logIn;    
         }
     }
 }
-export function logout() {
+function logout() {
     let user = activeUser();
     if (user == 1) {
-        location.href = '/login.html'
+        location.href = './login.html'
     }
     else {
         user.login = false;
         localStorage.setItem(user.userName, user);
-        location.href = '/login.html'
+        location.href = './login.html'
     }
 }
 
 
 // messages
-export let messages = [
+let messages = [
     'No spaces allowed, use underscore instead',
     'incorrect password or email',
     'invalid email address',
@@ -51,9 +53,9 @@ export let messages = [
 ]
 
 // get all users from db
-export let allUsers = {};
-export let allUserNames = [];
-export let allEmails = [];
+let allUsers = {};
+let allUserNames = [];
+let allEmails = [];
 
 for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
@@ -69,7 +71,7 @@ for ( let i = 0; i < allUserNames.length; i++) {
         allEmails[i] = know.email
     }
 }
-export function checkPassword(password1, password2) {
+function checkPassword(password1, password2) {
     if (password1.length < 8) {
         return 2;
     }
@@ -80,7 +82,7 @@ export function checkPassword(password1, password2) {
         return 1;
     }
 }
-export function findUser(email) {
+function findUser(email) {
     for (let i = 0; i < allUserNames.length; i++) {
         if (allUsers[allUserNames[i]] != 'INFO' && allUsers[allUserNames[i]] != 'return') {
             let know = JSON.parse(allUsers[allUserNames[i]]);
@@ -91,7 +93,7 @@ export function findUser(email) {
     }
     return 1;
 }
-export function getRandomNumber(min, max) {
+function getRandomNumber(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
   }
   

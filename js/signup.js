@@ -1,4 +1,4 @@
-import { User, messages, allUsers, allUserNames, checkPassword, allEmails, findUser } from './utils.js';
+(function () {
 
 let email = document.getElementById('email')
 let password = document.getElementById('password')
@@ -28,4 +28,4 @@ form.addEventListener('submit', (event) => {
         }
     }
 })
-
+})();

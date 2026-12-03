@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Hexaview</title>
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <script src="../js/db.js" defer></script>
+    <script src="../js/shell.js" defer></script>
+    <script src="../js/pages.js" defer></script>
+</head>
+
+<body class="app" data-page="settings">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <main class="app-main" id="main">
+        <header class="topbar">
+            <div>
+                <h1>Settings</h1>
+            </div>
+        </header>
+        <p class="visually-hidden" id="status" role="status"></p>
+
+        <div class="settings">
+            <section aria-labelledby="account-title">
+                <h2 id="account-title">Account</h2>
+                <div id="account"></div>
+            </section>
+
+            <section aria-labelledby="playback-title">
+                <h2 id="playback-title">Playback</h2>
+                <label class="setting">
+                    <span><strong>Data saver</strong><span class="desc">Stream at lower quality to use less mobile data.</span></span>
+                    <input class="switch" type="checkbox" id="data-saver">
+                </label>
+                <label class="setting">
+                    <span><strong>Autoplay next film</strong><span class="desc">Start the next film in a list when one ends.</span></span>
+                    <input class="switch" type="checkbox" id="autoplay">
+                </label>
+                <a class="setting" href="./language.html">
+                    <span><strong>Language</strong><span class="desc" id="language-now">English</span></span>
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+            </section>
+
+            <section aria-labelledby="more-title">
+                <h2 id="more-title">More</h2>
+                <a class="setting" href="./history.html"><strong>History</strong><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                <a class="setting" href="./watch_party.html"><strong>Watch party</strong><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                <a class="setting" href="./userofthemonth.html"><strong>User of the month</strong><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                <a class="setting" href="./subscription.html"><strong>Plans</strong><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+            </section>
+
+            <section aria-labelledby="device-title">
+                <h2 id="device-title">This device</h2>
+                <div class="setting">
+                    <span><strong>Reset saved data</strong><span class="desc">Clears favorites, history, downloads and chat stored in this browser.</span></span>
+                    <button type="button" class="btn btn-outline" id="reset-data">Reset</button>
+                </div>
+                <div class="setting">
+                    <span><strong>Log out</strong><span class="desc">You can log back in with your email and password.</span></span>
+                    <button type="button" class="btn btn-outline" id="log-out">Log out</button>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+
+</html>

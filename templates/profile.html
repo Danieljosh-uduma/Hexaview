@@ -1,47 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Who’s Watching? | Hexaview</title>
-    <!-- Google-Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <!-- CSS -->
-    <link rel="stylesheet" href="/css/pages/watch.css" />
-    <script type="module" src="/js/profile.js" defer></script>
-  </head>
-  <body>
-    <section>
-      <div class="watch-container">
-        <h1>Who’s Watching ?</h1>
-        <div class="users-container" id="parent">
-          <div class="user">
-            <img src="/assets/images/watch_img/Frame 49.png" alt="Magaret" />
-            <figcaption id="username">Magaret</figcaption>
-          </div>
-          <div class="user">
-            <img src="/assets/images/watch_img/Frame 50.png" alt="Chika" />
-            <figcaption>Chika</figcaption>
-          </div>
-          <div class="user">
-            <img src="/assets/images/watch_img/Frame 51.png" alt="Abiola" />
-            <figcaption>Kids</figcaption>
-          </div>
-          <div class="user" id="add-user">
-            <img src="/assets/images/watch_img/Frame 52.png" alt="Add User" />
-            <figcaption>Add User</figcaption>
-          </div>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who’s watching? | Hexaview</title>
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <script src="../js/utils.js" defer></script>
+    <script src="../js/profile.js" defer></script>
+</head>
+
+<body>
+    <main class="picker">
+        <h1>Who’s watching?</h1>
+
+        <div class="profiles">
+            <button type="button" class="user">
+                <span class="frame"><span class="hex-avatar"><img src="../assets/images/watch_img/Frame%2049.png" alt=""></span></span>
+                <span id="username">Margaret</span>
+            </button>
+            <button type="button" class="user">
+                <span class="frame"><span class="hex-avatar"><img src="../assets/images/watch_img/Frame%2050.png" alt=""></span></span>
+                <span>Chika</span>
+            </button>
+            <button type="button" class="user">
+                <span class="frame"><span class="hex-avatar"><img src="../assets/images/watch_img/Frame%2051.png" alt=""></span></span>
+                <span>Kids</span>
+            </button>
+            <button type="button" class="add-profile" id="add-user">
+                <span class="frame"><span class="hex-avatar add" aria-hidden="true">+</span></span>
+                <span>Add profile</span>
+            </button>
         </div>
-        <button>Manage Profile</button>
-      </div>
-    </section>
-  </body>
+
+        <a class="btn btn-outline" href="./settings.html">Manage profiles</a>
+    </main>
+</body>
+
 </html>

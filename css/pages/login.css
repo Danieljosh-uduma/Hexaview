@@ -57,7 +57,7 @@ section {
   display: block;
   height: 100vh;
   width: 50%;
-  background-image: url(/assets/images/sign_up/login.png);
+  background-image: url(../../assets/images/sign_up/login.png);
   background-size: cover;
   position: absolute;
   top: 0;

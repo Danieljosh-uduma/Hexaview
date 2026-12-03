@@ -1,5 +1,5 @@
 /* /watch party/ */
-@import url("/css/base/base.css");
+@import url("../base/base.css");
 .container{
     display:flex;
 justify-content: space-between;

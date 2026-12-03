@@ -1,21 +1,28 @@
-import { allUsers, allUserNames } from './utils.js';
+(function () {
 
 let username = document.getElementById('username');
 
+// Find the logged-in user. Checks every stored key (not just the first),
+// skipping entries that aren't user accounts, such as hexaview_db.
 let activeUser = () => {
     for (let i = 0; i < allUserNames.length; i++) {
-        if (allUsers[allUserNames[i]] != 'INFO' && allUsers[allUserNames[i]] != 'return'){
-            let user = JSON.parse(allUsers[allUserNames[i]]);
-            if (user.login == true) {
-                return user;
-            }
+        let user;
+        try {
+            user = JSON.parse(allUsers[allUserNames[i]]);
+        } catch {
+            continue;
         }
-        return 1;
+        if (user && user.userName && user.login == true) {
+            return user;
+        }
     }
+    return null;
 }
 
 let user = activeUser();
-username.innerText = user.userName;
+if (user) {
+    username.innerText = user.userName;
+}
 
 const userProfiles = [...document.getElementsByClassName('user')]
 const addProfile = document.getElementById('add-user')
@@ -30,3 +37,4 @@ userProfiles.forEach(element => {
 addProfile.onclick = () => {
     alert('You cant do that right now!!!')
 }
+})();

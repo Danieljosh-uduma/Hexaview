@@ -1,4 +1,4 @@
-import { User, messages, allUsers, allUserNames, checkPassword, allEmails } from './utils.js';
+(function () {
 
 
 // sign up functionality
@@ -64,7 +64,7 @@ SignUpForm.addEventListener('submit', (event) => {
 
     let mainPassword = checkPassword(password, confirmPassword);
     if (mainPassword == 0) {
-        let newUser = new User(username, email, number, password);
+        let newUser = new User(username, email, password, number);
         msg2.innerText = '';
         newUser.signUp(newUser);
     }
@@ -75,3 +75,4 @@ SignUpForm.addEventListener('submit', (event) => {
         msg2.innerText = 'Password must be more or 8 characters';
     }
 })
+})();

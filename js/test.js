@@ -1,3 +1,4 @@
+(function () {
 let checkBox = document.getElementById('privacy')
 let submitBtn = document.getElementById('btn-submit')
 
@@ -9,3 +10,4 @@ checkBox.onchange = ()=> {
         submitBtn.disabled = false;
     }
 }
+})();

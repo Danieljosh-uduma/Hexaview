@@ -1,4 +1,4 @@
-import { allUsers, allUserNames, checkPassword, allEmails, findUser, getRandomNumber } from './utils.js';
+(function () {
 
 let email = document.getElementById('email');
 let password = document.getElementById('password');
@@ -82,3 +82,4 @@ thirdForm.addEventListener('submit', (event) => {
         location.href = './login.html';
     }
 })
+})();

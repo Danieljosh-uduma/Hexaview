@@ -1,5 +1,5 @@
 /* styles.css */
-@import url('/css/base/base.css');
+@import url('../base/base.css');
 body {
     font-family: 'Poppins-Semibold';
     background-color: var(--background-color);
@@ -136,7 +136,7 @@ body {
   }
   
   .features {
-    list-style: url('/assets/icons/mdi_tick.png');
+    list-style: url('../../assets/icons/mdi_tick.png');
     padding: 0 15px;
     margin: 20px 0 0;
     text-align: left;

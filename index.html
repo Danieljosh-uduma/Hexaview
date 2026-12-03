@@ -1,326 +1,189 @@
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/pages/landing_page_css/banner.css">
-    <link rel="stylesheet" href="/css/pages/landing_page_css/style.css">
-    <link rel="stylesheet" href="/css/pages/landing_page_css/links.css">
-    <link rel="stylesheet" href="/css/base/base.css">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <title>Hexaview — stream films in every genre</title>
+    <link rel="stylesheet" href="./css/base/base.css">
+    <link rel="stylesheet" href="./css/pages/landing_page_css/landing.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <title>Hexaview</title>
+    <script src="./js/db.js" defer></script>
+    <script src="./js/landing.js" defer></script>
 </head>
 
+<body>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <!-- header-banner -->
-    <div class="banner">
-        <!-- header- nav- logo -hamburger -->
-        <div class="banner-overlay"></div>
-        <div class="main-div">
-        <header>
-            <div class="header-inner">
-                <div class="logo">
-                    <!-- <img src="" alt="logo" width="100%"> -->
-                     <h2>Hexaview</h2>
-                </div>
-                <div class="menu">
-                    <nav>
-                        <ul>
-                            <li><a href="">Home</a></li>
-                            <li><a href="#Movies">Movies</a></li>
-                            <li><a href="/templates/genres.html">Genre</a></li>
-                            <li><a href="/templates/home.html">Trending</a></li>
-                        </ul>
-                    </nav>
-                    <div class="login-signup">
-                        <div class="plain-button">
-                            <a href="/templates/login.html">Login</a>
-                        </div>
-                        <button class="color-button">
-                            <a href="/templates/signup.html">Signup</a>
-                        </button>
-                    </div>
-                   
-                </div>
-                <div id="ham">
-                    <img src="/assets/images/menu.png" alt="menu" style="color: white" width="100%">
-                    <!-- <img src="assets/img/close.png" alt="menu-close" width="100%"> -->
-                </div>
+    <header class="site-header">
+        <a class="brand" href="./index.html" aria-label="Hexaview home">
+            <svg class="brand-mark" viewBox="0 0 24 28" aria-hidden="true">
+                <polygon points="12,1 23,7.5 23,20.5 12,27 1,20.5 1,7.5" />
+                <polygon class="brand-play" points="9.5,9 17,14 9.5,19" />
+            </svg>
+            Hexaview
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            <span class="visually-hidden">Menu</span>
+        </button>
+
+        <div class="site-menu" id="site-menu">
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="./index.html" aria-current="page">Home</a></li>
+                    <li><a href="#films">Films</a></li>
+                    <li><a href="./templates/genres.html">Genres</a></li>
+                    <li><a href="./templates/home.html">Trending</a></li>
+                </ul>
+            </nav>
+            <div class="account">
+                <a class="link" href="./templates/login.html">Log in</a>
+                <a class="btn btn-gold" href="./templates/signup.html">Sign up</a>
             </div>
-        </header>
-        <br>
-        <!-- hero -->
-        <div class="hero">
-            <section>
-                <input class="text-gray-400" type="text" placeholder="Search for anything">
-            </section>
-            <br>
-            <section>
-                <h1>Welcome to Hexaview, your access to endless entertainment</h1>
-                <br>
-                <p>Get ready to dive in to the world of visual entertainment for your everyday pleasure...</p>
-                <br>
-                <button class="color-button"><a href="/templates/signup.html">Get Started</a></button>
-            </section>
         </div>
-    </div>
-</div>
-    <!-- body -->
-    <main>
-        <section class="categories" id="Movies">
-            <ul class="categories-title flex-row">
-                <li><a href="/templates/home.html">Currently Trending</a></li>
-                <li><a href="/templates/home.html">Popular</a></li>
-                <li><a href="/templates/home.html">Recently added</a></li>
-                <li><a href="/templates/userofthemonth.html">User of the Month</a></li>
+    </header>
+
+    <main id="main">
+        <!-- hero -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-inner">
+                <h1 id="hero-title">Your access to endless entertainment.</h1>
+                <p class="hero-lede">Drama, comedy, Bollywood, documentaries and more, on your phone, tablet, TV or computer.</p>
+
+                <form class="search" action="./templates/home.html" method="get" role="search">
+                    <label class="visually-hidden" for="q">Search films</label>
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input id="q" name="q" type="search" placeholder="Search films, genres or actors">
+                    <button class="btn btn-gold" type="submit">Search</button>
+                </form>
+
+                <p class="hero-trial">New here? <a href="./templates/signup.html">Start a 7-day free trial</a></p>
+            </div>
+        </section>
+
+        <!-- film shelf, overlapping the hero -->
+        <section class="shelf" id="films" aria-labelledby="shelf-title">
+            <div class="shelf-head">
+                <h2 id="shelf-title" class="visually-hidden">Films</h2>
+                <div class="shelf-tabs" role="tablist" aria-labelledby="shelf-title">
+                    <button type="button" role="tab" id="tab-trending" data-list="trending" aria-controls="shelf-panel" aria-selected="true">Trending now</button>
+                    <button type="button" role="tab" id="tab-popular" data-list="popular" aria-controls="shelf-panel" aria-selected="false" tabindex="-1">Popular</button>
+                    <button type="button" role="tab" id="tab-recent" data-list="recent" aria-controls="shelf-panel" aria-selected="false" tabindex="-1">Recently added</button>
+                </div>
+                <a class="link" href="./templates/home.html">See all films</a>
+            </div>
+
+            <div id="shelf-panel" role="tabpanel" aria-labelledby="tab-trending">
+                <ul class="shelf-row" id="shelf-row" aria-live="polite"></ul>
+            </div>
+        </section>
+
+        <!-- features -->
+        <section class="features" aria-labelledby="features-title">
+            <h2 id="features-title" class="visually-hidden">Why watch on Hexaview</h2>
+            <ul>
+                <li>
+                    <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                    <h3>Fair pricing</h3>
+                    <p>Monthly plans with no hidden fees. Change or cancel anytime.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                    <h3>Fast playback</h3>
+                    <p>Films start quickly and keep playing smoothly.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-gauge-simple" aria-hidden="true"></i>
+                    <h3>Data saver</h3>
+                    <p>Use less mobile data while you stream.</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    <h3>Watch offline</h3>
+                    <p>Download films and watch them without a connection.</p>
+                </li>
             </ul>
-            <br>
-            <div class="categories-container flex-row">
-                <div class="categories-container-innerbox">
-                    <div class="categories-img">
-                        <img src="/assets/images/landing_page_img/dry.png" alt="" width="100%">
-                    </div>
-                    <article>
-                        <h1>The Dry</h1>
-                        <p>Drama, Adventure</p>
-                        <ul>
-                            <i class="fa-solid fa-eye"></i><span>2k+</span>
-                            <i class="fa-solid fa-gear"></i><span>4.9</span>
-                            <i class="fa-regular fa-heart"></i><span>1.5k+</span>
-                        </ul>
-                    </article>
-                </div>
-                <div class="categories-container-innerbox">
-                    <div class="categories-img">
-                        <img src="/assets/images/landing_page_img/johnsons.png" alt="" width="100%">
-                    </div>
-                    <article>
-                        <h1>The Johnsons</h1>
-                        <p>Comedy, Family</p>
-                        <ul>
-                            <i class="fa-solid fa-eye"></i><span>2k+</span>
-                            <i class="fa-solid fa-gear"></i><span>4.9</span>
-                            <i class="fa-regular fa-heart"></i><span>1.5k+</span>
-                        </ul>
-                    </article>
-                </div>
-                <div class="categories-container-innerbox">
-                    <div class="categories-img">
-                        <img src="/assets/images/landing_page_img/social-dilemma.png" alt="" width="100%">
-                    </div>
-                    <article>
-                        <h1>The social Dilemma</h1>
-                        <p>Drama, Thriller</p>
-                        <ul>
-                            <i class="fa-solid fa-eye"></i><span>2k+</span>
-                            <i class="fa-solid fa-gear"></i><span>4.9</span>
-                            <i class="fa-regular fa-heart"></i><span>1.5k+</span>
-                        </ul>
-                    </article>
-                </div>
-                <div class="categories-container-innerbox">
-                    <div class="categories-img">
-                        <img src="/assets/images/landing_page_img/halloween2.png" alt="" width="100%">
-                    </div>
-                    <article>
-                        <h1>The Halloween</h1>
-                        <p>Drama, Thriller</p>
-                        <ul>
-                            <li></li><span>2k+</span>
-                            <li></li><span>4.9</span>
-                            <li></li><span>1.5k+</span>
-                        </ul>
-                    </article>
-                </div>
-            </div>
         </section>
-        <hr>
-        <!-- why choose heaxa -->
-        <section class="choose" id="About">
-            <h1 class="font-bold text-4xl">Why Choose <span class="text-[#aa7a24]">HEXAVIEW?</span> </h1>
-            <br>
-            <div class="choose-container">
-                <div class="choose-container-innerbox">
-                    <div class="choose-icon">
-                        <i class="fa-solid fa-dollar-sign fa-4x mb-[10px]"></i>
-                    </div>
-                    <article>
-                        <h2 class="text-3xl font-semibold">Value For Money</h2>
-                        <p>You get value for every single dollar, you spend with us. </p>
-                    </article>
-                </div>
-                <div class="choose-container-innerbox">
-                    <div class="choose-icon fa-4x mb-[10px]">
-                        <i class="fa-solid fa-server"></i>
-                    </div>
-                    <article>
-                        <h2 class="text-3xl font-semibold">Swift Performance</h2>
-                        <p>Swift Performance and instances in our streaming platform</p>
-                    </article>
-                </div>
-                <div class="choose-container-innerbox">
-                    <div class="choose-icon fa-4x mb-[10px]">
-                        <i class="fa-solid fa-person-running"></i>
-                    </div>
-                    <article>
-                        <h2 class="text-3xl font-semibold">Data Saver</h2>
-                        <p>Reduce your data usage while streaming with our data feature</p>
-                    </article>
-                </div>
-                <div class="choose-container-innerbox">
-                    <div class="choose-icon">
-                        <i class="fa-solid fa-download fa-4x mb-[10px]"></i>
-                    </div>
-                    <article>
-                        <h2 class="text-3xl font-semibold">Download & Watch offline</h2>
-                        <p>You get value for every single dollar, you spend with us. </p>
-                    </article>
-                </div>
+
+        <!-- genres: honeycomb -->
+        <section class="genres" aria-labelledby="genres-title">
+            <div class="genres-copy">
+                <h2 id="genres-title">Pick a genre, find your next film.</h2>
+                <p>From late-night horror to family comedy, every genre has its own collection.</p>
+                <a class="btn btn-outline" href="./templates/genres.html">Browse all genres</a>
             </div>
+
+            <ul class="honeycomb" id="honeycomb"></ul>
         </section>
-        <hr>
-        <!-- Genres -->
-        <section class="genre">
-            <center>
-                <h1 class="font-bold text-4xl">Genres</h1>
-            </center>
-            <br>
-            <div class="genre-container flex-row">
-                <div class="genre-container-innerbox">
-                    <div class="genre-img">
-                        <img src="/assets/images/landing_page_img/drama_genre.png" alt="" width="100%">
-                    </div>
-                    <article>
-                        <h1>Drama</h1>
-                        <ul>
-                            <i class="fa-regular fa-eye"></i><span>2k+</span>
-                            <i class="fa-regular fa-heart"></i><span>4.9</span>
-                        </ul>
-                    </article>
-                </div>
-                <div class="genre-container-innerbox">
-                    <div class="genre-img">
-                        <img src="/assets/images/landing_page_img/bollyhood_genre.png" alt="" width="100%">
-                    </div>
-                    <article>
-                        <h1>Bollywood</h1>
-                        <ul>
-                            <i class="fa-regular fa-eye"></i><span>2k+</span>
-                            <i class="fa-regular fa-heart"></i><span>4.9</span>
-                        </ul>
-                    </article>
-                </div>
-                <div class="genre-container-innerbox">
-                    <div class="genre-img">
-                        <img src="/assets/images/landing_page_img/documentary_genre.png" alt="" width="100%">
-                    </div>
-                    <article>
-                        <h1>Documentary</h1>
-                        <ul>
-                            <i class="fa-regular fa-eye"></i><span>2k+</span>
-                            <i class="fa-regular fa-heart"></i><span>4.9</span>
-                        </ul>
-                    </article>
-                </div>
+
+        <!-- FAQ -->
+        <section class="faq" id="faq" aria-labelledby="faq-title">
+            <div class="faq-copy">
+                <h2 id="faq-title">Questions before you start</h2>
+                <p>Can’t find your answer? Email <a href="mailto:info@heaxavieww.com">info@heaxavieww.com</a>.</p>
             </div>
+            <div class="faq-list" id="faq-list"></div>
         </section>
-        <hr>
-        <!-- Frequently Asked Questions -->
-        <section class="faq" id="FAQ">
-            <h1 class="font-bold text-4xl">
-                <center>Frequently Asked <span class="text-[#aa7a24]">Questions</span></center>
-            </h1>
-            <br>
-            <div class="faq-container">
-                <div class="faq-innerbox">
-                    <h2>What Content is available on Hexaview?</h2>
-                    <br>
-                    <p>Movies in different genres like Action, Drama, Comedy,Bollywood , Documentries e.t.c</p>
-                </div>
-                <div class="faq-innerbox">
-                    <h2>How can I subscribe to Hexaview</h2>
-                    <br>
-                    <p>Yes you can stream on smartphones, tablets Tvs & Computers</p>
-                </div>
-                <div class="faq-innerbox">
-                    <h2>Can i watch Hexaview on multiple device?</h2>
-                    <br>
-                    <p>You can subscribe to our monthly subscription plans that is affordable to you.</p>
-                </div>
-                <div class="faq-innerbox">
-                    <h2>Is there a free trial for new users?</h2>
-                    <br>
-                    <p>Yes, we offer a 7 day free trial for new users with 100% refund.</p>
-                </div>
+
+        <!-- trial band -->
+        <section class="trial" aria-labelledby="trial-title">
+            <div class="trial-copy">
+                <h2 id="trial-title">Try Hexaview free for 7 days.</h2>
+                <p>Watch as much as you like. Cancel during the trial and you won’t be charged.</p>
             </div>
-        </section>
-        <hr>
-        <section class="trial w-auto mx-auto text-center">
-            <div class="trial-inner">
-                <h2 class="text-2xl font-['Poppins-semibold']">JOIN NOW AND GET 7 DAYS FREE TRIAL FAM</h2>
-                <br>
-                <p class="text-lg font-['Poppins-regular']">With Hexaview, You get a 7 day free trial to see how awesome 
-                    <br> our services are.</p>
-                <br>
-                <button class="color-button"><a href="/templates/signup.html">Join Now</a></button>
+            <div class="trial-actions">
+                <a class="btn btn-navy" href="./templates/signup.html">Start free trial</a>
+                <p>Have an account? <a href="./templates/login.html">Log in</a></p>
             </div>
-            <br>
-            <p>Already have an account? <a class="text-[#aa7a24]" href="/templates/login.html">Sign in<a/> </p>
         </section>
     </main>
-    <hr>
-    <!-- footer section -->
-    <footer>
-        <section class="footer-top w-[90%] mx-auto my-9">
-            <div class="footer-top-inner flex-row">
-                <div class="footer-top-innerbox">
-                    <h2 class="font-bold text-2xl">Browse Genres</h2>
-                    <ul>
-                        <li><a href="/templates/genres.html">Drama</a></li>
-                        <li><a href="/templates/genres.html">Action</a></li>
-                        <li><a href="/templates/genres.html">Documentary</a></li>
-                        <li><a href="/templates/genres.html">Horror</a></li>
-                        <li><a href="/templates/genres.html">Bollywood</a></li>
-                        <li><a href="/templates/genres.html">Comedy</a></li>
-                    </ul>
-                </div>
-                <div class="footer-top-innerbox">
-                    <h2 class="font-bold text-2xl">Help</h2>
-                    <ul>
-                        <li><a href="#About">About us</a></li>
-                        <li><a href="/templates/subscription.html">Subscription Plan</a></li>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/templates/genres.html">Genre</a></li>
-                        <li><a href="#FAQ">FAQ Page</a></li>
-                    </ul>
-                </div>
-                <div class="footer-top-innerbox">
-                    <h2 class="font-bold text-2xl">Contact</h2>
-                    <ul>
-                        <li><a href="tel:+144277988">+144277988 </a></li>
-                        <li><a href="mailto:info@heaxavieww.com">info@heaxavieww.com</a></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-        <br>
-        <section class="footer-bottom w-[90%] mx-auto ">
-            <div class="flex justify-end  flex-row">
-                <p>Follow us on</p>
-                <ul>
-                    <a href=""><i class="fa-brands fa-facebook"></i></a>
-                    <a href=""><i class="fa-brands fa-twitter"></i></a>
-                    <a href=""><i class="fa-brands fa-instagram"></i></a>
 
+    <footer class="site-footer">
+        <div class="footer-brand">
+            <a class="brand" href="./index.html">
+                <svg class="brand-mark" viewBox="0 0 24 28" aria-hidden="true">
+                    <polygon points="12,1 23,7.5 23,20.5 12,27 1,20.5 1,7.5" />
+                    <polygon class="brand-play" points="9.5,9 17,14 9.5,19" />
+                </svg>
+                Hexaview
+            </a>
+            <ul class="social" aria-label="Hexaview on social media">
+                <li><a href="" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a></li>
+                <li><a href="" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+                <li><a href="" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+            </ul>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+            <div>
+                <h2>Genres</h2>
+                <ul>
+                    <li><a href="./templates/genres.html">Drama</a></li>
+                    <li><a href="./templates/genres.html">Action</a></li>
+                    <li><a href="./templates/genres.html">Documentary</a></li>
+                    <li><a href="./templates/genres.html">Horror</a></li>
+                    <li><a href="./templates/genres.html">Bollywood</a></li>
+                    <li><a href="./templates/genres.html">Comedy</a></li>
                 </ul>
             </div>
-        </section>
+            <div>
+                <h2>Hexaview</h2>
+                <ul>
+                    <li><a href="./templates/subscription.html">Plans</a></li>
+                    <li><a href="./templates/userofthemonth.html">User of the month</a></li>
+                    <li><a href="./templates/watch_party.html">Watch party</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Contact</h2>
+                <ul>
+                    <li><a href="tel:+144277988">+1 442 779 88</a></li>
+                    <li><a href="mailto:info@heaxavieww.com">info@heaxavieww.com</a></li>
+                </ul>
+            </div>
+        </nav>
     </footer>
 </body>
 
